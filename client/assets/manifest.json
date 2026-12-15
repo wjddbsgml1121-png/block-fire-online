@@ -1,0 +1,270 @@
+[
+ {
+  "path": "assets/arsenal/BLOOM.glb",
+  "bytes": 39876
+ },
+ {
+  "path": "assets/arsenal/BUD.glb",
+  "bytes": 67040
+ },
+ {
+  "path": "assets/arsenal/CANOPY.glb",
+  "bytes": 132324
+ },
+ {
+  "path": "assets/arsenal/CINDER.glb",
+  "bytes": 71180
+ },
+ {
+  "path": "assets/arsenal/DYNAMO.glb",
+  "bytes": 129372
+ },
+ {
+  "path": "assets/arsenal/ECLIPSE.glb",
+  "bytes": 116224
+ },
+ {
+  "path": "assets/arsenal/FLURRY.glb",
+  "bytes": 59788
+ },
+ {
+  "path": "assets/arsenal/GLACIER.glb",
+  "bytes": 122512
+ },
+ {
+  "path": "assets/arsenal/ORBIT.glb",
+  "bytes": 43496
+ },
+ {
+  "path": "assets/arsenal/PIXEL_CAT.glb",
+  "bytes": 47840
+ },
+ {
+  "path": "assets/arsenal/SNOWDROP.glb",
+  "bytes": 38872
+ },
+ {
+  "path": "assets/arsenal/SOLSTICE.glb",
+  "bytes": 132548
+ },
+ {
+  "path": "assets/arsenal/SUN_DISK.glb",
+  "bytes": 51372
+ },
+ {
+  "path": "assets/arsenal/WINK.glb",
+  "bytes": 68516
+ },
+ {
+  "path": "assets/arsenal/ZIP.glb",
+  "bytes": 63936
+ },
+ {
+  "path": "assets/ascend/01/BLOOM_01.glb",
+  "bytes": 52660
+ },
+ {
+  "path": "assets/ascend/01/BUD_01.glb",
+  "bytes": 76704
+ },
+ {
+  "path": "assets/ascend/01/CANOPY_01.glb",
+  "bytes": 143296
+ },
+ {
+  "path": "assets/ascend/01/CINDER_01.glb",
+  "bytes": 80844
+ },
+ {
+  "path": "assets/ascend/01/DYNAMO_01.glb",
+  "bytes": 140348
+ },
+ {
+  "path": "assets/ascend/01/ECLIPSE_01.glb",
+  "bytes": 127180
+ },
+ {
+  "path": "assets/ascend/01/FLURRY_01.glb",
+  "bytes": 69452
+ },
+ {
+  "path": "assets/ascend/01/GLACIER_01.glb",
+  "bytes": 133468
+ },
+ {
+  "path": "assets/ascend/01/ORBIT_01.glb",
+  "bytes": 56268
+ },
+ {
+  "path": "assets/ascend/01/PIXEL_CAT_01.glb",
+  "bytes": 60616
+ },
+ {
+  "path": "assets/ascend/01/SNOWDROP_01.glb",
+  "bytes": 51648
+ },
+ {
+  "path": "assets/ascend/01/SOLSTICE_01.glb",
+  "bytes": 143520
+ },
+ {
+  "path": "assets/ascend/01/SUN_DISK_01.glb",
+  "bytes": 64152
+ },
+ {
+  "path": "assets/ascend/01/WINK_01.glb",
+  "bytes": 78180
+ },
+ {
+  "path": "assets/ascend/01/ZIP_01.glb",
+  "bytes": 73600
+ },
+ {
+  "path": "assets/ascend/02/BLOOM_02.glb",
+  "bytes": 72576
+ },
+ {
+  "path": "assets/ascend/02/BUD_02.glb",
+  "bytes": 95720
+ },
+ {
+  "path": "assets/ascend/02/CANOPY_02.glb",
+  "bytes": 162348
+ },
+ {
+  "path": "assets/ascend/02/CINDER_02.glb",
+  "bytes": 99832
+ },
+ {
+  "path": "assets/ascend/02/DYNAMO_02.glb",
+  "bytes": 159308
+ },
+ {
+  "path": "assets/ascend/02/ECLIPSE_02.glb",
+  "bytes": 146192
+ },
+ {
+  "path": "assets/ascend/02/FLURRY_02.glb",
+  "bytes": 88440
+ },
+ {
+  "path": "assets/ascend/02/GLACIER_02.glb",
+  "bytes": 152484
+ },
+ {
+  "path": "assets/ascend/02/ORBIT_02.glb",
+  "bytes": 76096
+ },
+ {
+  "path": "assets/ascend/02/PIXEL_CAT_02.glb",
+  "bytes": 80496
+ },
+ {
+  "path": "assets/ascend/02/SNOWDROP_02.glb",
+  "bytes": 71536
+ },
+ {
+  "path": "assets/ascend/02/SOLSTICE_02.glb",
+  "bytes": 162540
+ },
+ {
+  "path": "assets/ascend/02/SUN_DISK_02.glb",
+  "bytes": 84040
+ },
+ {
+  "path": "assets/ascend/02/WINK_02.glb",
+  "bytes": 97160
+ },
+ {
+  "path": "assets/ascend/02/ZIP_02.glb",
+  "bytes": 92528
+ },
+ {
+  "path": "assets/ascend/03/BLOOM_03.glb",
+  "bytes": 124596
+ },
+ {
+  "path": "assets/ascend/03/BUD_03.glb",
+  "bytes": 129720
+ },
+ {
+  "path": "assets/ascend/03/CANOPY_03.glb",
+  "bytes": 196396
+ },
+ {
+  "path": "assets/ascend/03/CINDER_03.glb",
+  "bytes": 133832
+ },
+ {
+  "path": "assets/ascend/03/DYNAMO_03.glb",
+  "bytes": 193356
+ },
+ {
+  "path": "assets/ascend/03/ECLIPSE_03.glb",
+  "bytes": 180248
+ },
+ {
+  "path": "assets/ascend/03/FLURRY_03.glb",
+  "bytes": 122476
+ },
+ {
+  "path": "assets/ascend/03/GLACIER_03.glb",
+  "bytes": 186576
+ },
+ {
+  "path": "assets/ascend/03/ORBIT_03.glb",
+  "bytes": 128128
+ },
+ {
+  "path": "assets/ascend/03/PIXEL_CAT_03.glb",
+  "bytes": 132532
+ },
+ {
+  "path": "assets/ascend/03/SNOWDROP_03.glb",
+  "bytes": 123596
+ },
+ {
+  "path": "assets/ascend/03/SOLSTICE_03.glb",
+  "bytes": 196588
+ },
+ {
+  "path": "assets/ascend/03/SUN_DISK_03.glb",
+  "bytes": 135844
+ },
+ {
+  "path": "assets/ascend/03/WINK_03.glb",
+  "bytes": 131160
+ },
+ {
+  "path": "assets/ascend/03/ZIP_03.glb",
+  "bytes": 126528
+ },
+ {
+  "path": "assets/squad/Bolt.glb",
+  "bytes": 373828
+ },
+ {
+  "path": "assets/squad/Ember.glb",
+  "bytes": 438180
+ },
+ {
+  "path": "assets/squad/Frost.glb",
+  "bytes": 337024
+ },
+ {
+  "path": "assets/squad/Moss.glb",
+  "bytes": 417372
+ },
+ {
+  "path": "assets/squad/Nyx.glb",
+  "bytes": 352460
+ },
+ {
+  "path": "assets/tide/Tide.glb",
+  "bytes": 1108012
+ },
+ {
+  "path": "assets/tide/Tide.json",
+  "bytes": 3668
+ }
+]

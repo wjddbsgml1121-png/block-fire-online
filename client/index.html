@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0d1420" />
+<title>BLOCK : FIRE — 3D 온라인 FPS</title>
+<link rel="stylesheet" href="./css/style.css" />
+<link rel="stylesheet" href="./css/hud.css" />
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three/build/three.module.min.js",
+    "three/addons/": "./vendor/three/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app">
+
+  <!-- ============ LOADING ============ -->
+  <section id="screen-loading" class="screen is-active">
+    <canvas id="load-canvas" class="load-canvas"></canvas>
+    <div class="load-wrap">
+      <div class="logo" id="logo">
+        <span class="logo-word logo-block">BLOCK</span>
+        <span class="logo-colon">:</span>
+        <span class="logo-word logo-fire">FIRE</span>
+      </div>
+      <div class="logo-sub">3D ONLINE FPS · SQUAD TACTICAL</div>
+      <div class="load-bar"><div class="load-fill" id="load-fill"></div></div>
+      <div class="load-row">
+        <span id="load-stage">에셋 불러오는 중…</span>
+        <span id="load-pct">0%</span>
+      </div>
+      <div class="load-files" id="load-files">0 / 66 GLB</div>
+      <button class="btn btn-xl btn-primary load-start" id="load-start" disabled>준비 중…</button>
+      <div class="load-tip" id="load-tip">TIP · 우클릭으로 정밀 조준, Shift로 달리기</div>
+    </div>
+  </section>
+
+  <!-- ============ LOBBY ============ -->
+  <section id="screen-lobby" class="screen">
+    <canvas id="lobby-canvas" class="lobby-canvas"></canvas>
+    <div class="lobby-vignette"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">BLOCK<span class="brand-sep">:</span>FIRE</span>
+        <span class="brand-tag">S3 · TIDE OPERATION</span>
+      </div>
+      <div class="topbar-right">
+        <div class="player-chip" id="player-chip">
+          <div class="chip-avatar" id="chip-avatar">FR</div>
+          <div class="chip-info">
+            <div class="chip-name"><span id="chip-name">댕댕2</span><span class="chip-lv" id="chip-lv">LV 1</span></div>
+            <div class="chip-bar"><div class="chip-fill" id="chip-fill"></div></div>
+          </div>
+        </div>
+        <div class="coin-chip"><span class="coin-icon">◆</span><b id="coin-val">0</b></div>
+        <div class="net-badge" id="net-badge"><span class="dot"></span><span id="net-badge-text">로컬 모드</span></div>
+      </div>
+    </header>
+
+    <nav class="lobby-menu" id="lobby-menu">
+      <button class="menu-btn menu-btn--hero" data-screen="quick">
+        <span class="mb-icon">▶</span>
+        <span class="mb-text"><b>빠른 시작</b><i>바로 전투 투입</i></span>
+      </button>
+      <button class="menu-btn" data-screen="friends">
+        <span class="mb-icon">👥</span>
+        <span class="mb-text"><b>친구와 플레이</b><i>방 코드로 초대</i></span>
+      </button>
+      <button class="menu-btn" data-screen="create">
+        <span class="mb-icon">＋</span>
+        <span class="mb-text"><b>방 만들기</b><i>맵·모드 설정</i></span>
+      </button>
+      <button class="menu-btn" data-screen="join">
+        <span class="mb-icon">⌨</span>
+        <span class="mb-text"><b>방 참가하기</b><i>6자리 코드</i></span>
+      </button>
+      <button class="menu-btn" data-screen="practice">
+        <span class="mb-icon">◎</span>
+        <span class="mb-text"><b>연습 모드</b><i>봇·표적 훈련</i></span>
+      </button>
+      <button class="menu-btn" data-screen="customize">
+        <span class="mb-icon">✎</span>
+        <span class="mb-text"><b>캐릭터 꾸미기</b><i>5 스쿼드</i></span>
+      </button>
+      <button class="menu-btn" data-screen="armory">
+        <span class="mb-icon">▮</span>
+        <span class="mb-text"><b>무기 보관함</b><i>60 스킨</i></span>
+      </button>
+      <button class="menu-btn" data-screen="shop">
+        <span class="mb-icon">◆</span>
+        <span class="mb-text"><b>스킨 상점</b><i>코인 해금</i></span>
+      </button>
+      <button class="menu-btn" data-screen="stats">
+        <span class="mb-icon">▤</span>
+        <span class="mb-text"><b>전적 · 랭킹</b><i>기록과 순위</i></span>
+      </button>
+      <button class="menu-btn" data-screen="settings">
+        <span class="mb-icon">⚙</span>
+        <span class="mb-text"><b>설정</b><i>그래픽·조작·음량</i></span>
+      </button>
+    </nav>
+
+    <div class="lobby-stage-label">
+      <div class="lsl-char" id="lsl-char">FROST</div>
+      <div class="lsl-weapon" id="lsl-weapon">GLACIER · 소총</div>
+      <div class="lsl-hint">드래그로 캐릭터 회전</div>
+    </div>
+
+    <footer class="lobby-footer">
+      <div class="daily" id="daily">
+        <div class="daily-head"><b>일일 미션</b><span id="daily-count">0/3</span></div>
+        <div class="daily-list" id="daily-list"></div>
+      </div>
+      <div class="footer-right">
+        <div class="lobby-note" id="lobby-note">로컬 모드 · AI 봇과 바로 플레이할 수 있어요</div>
+        <button class="btn btn-ghost" id="btn-lobby-sound">🔊 효과음</button>
+      </div>
+    </footer>
+  </section>
+
+  <!-- ============ MENU SCREENS ============ -->
+  <section id="screen-quick" class="screen menu-screen">
+    <div class="panel panel-wide">
+      <div class="panel-head">
+        <h2>빠른 시작</h2>
+        <p>가장 빠르게 전투로 들어갑니다. 모드와 맵은 자동으로 선택됩니다.</p>
+        <button class="btn btn-back" data-back="lobby">← 로비</button>
+      </div>
+      <div class="panel-body">
+        <div class="qs-grid">
+          <div class="qs-card">
+            <div class="qs-icon">⚡</div>
+            <h3>즉시 매치</h3>
+            <p>팀 데스매치 · TIDE 07 · AI 봇 5:5</p>
+            <button class="btn btn-primary btn-xl" id="qs-go">전투 시작</button>
+          </div>
+          <div class="qs-card">
+            <div class="qs-icon">▤</div>
+            <h3>최근 설정</h3>
+            <p id="qs-last">아직 기록 없음</p>
+            <button class="btn btn-xl" id="qs-last-go" disabled>다시 하기</button>
+          </div>
+        </div>
+        <div class="info-strip" id="qs-mode-info">방을 만들면 맵·모드·인원을 직접 정할 수 있어요.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-friends" class="screen menu-screen">
+    <div class="panel panel-wide">
+      <div class="panel-head">
+        <h2>친구와 플레이</h2>
+        <p>6자리 코드나 링크를 보내 친구를 같은 방으로 부릅니다.</p>
+        <button class="btn btn-back" data-back="lobby">← 로비</button>
+      </div>
+      <div class="panel-body">
+        <div class="friends-grid">
+          <div class="mini-card">
+            <h3>방 만들고 초대</h3>
+            <p>기본 설정(TIDE 07 · 팀 데스매치 · 10명)으로 방을 열고 코드를 공유합니다.</p>
+            <label class="field"><span>닉네임</span><input id="fr-nick" maxlength="14" placeholder="플레이어 이름" /></label>
+            <button class="btn btn-primary btn-lg" id="fr-create">방 만들고 코드 받기</button>
+          </div>
+          <div class="mini-card">
+            <h3>코드로 참가</h3>
+            <p>친구에게 받은 6자리 코드를 넣으세요.</p>
+            <div class="code-input-row">
+              <input id="fr-code" class="code-input" maxlength="6" inputmode="latin" placeholder="ABC123" />
+              <button class="btn btn-lg" id="fr-join">참가</button>
+            </div>
+            <div class="field-note" id="fr-join-note">서버 연결 시 실제 친구와 함께 플레이합니다.</div>
+          </div>
+        </div>
+        <div class="server-box">
+          <div class="server-box-head"><b>멀티플레이 서버</b><span id="srv-state" class="tag tag-off">미연결</span></div>
+          <div class="server-row">
+            <input id="srv-url" placeholder="wss://내-서버.onrender.com" />
+            <button class="btn" id="srv-connect">연결</button>
+            <button class="btn btn-ghost" id="srv-default">기본값</button>
+          </div>
+          <div class="field-note">서버가 없으면 방은 로컬(AI 봇) 방으로 열립니다. 있는 그대로 표시합니다 — AI를 친구로 속이지 않습니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-create" class="screen menu-screen">
+    <div class="panel panel-wide">
+      <div class="panel-head">
+        <h2>방 만들기</h2>
+        <p>맵 6종 · 모드 6종 · 최대 10명까지 설정할 수 있습니다.</p>
+        <button class="btn btn-back" data-back="lobby">← 로비</button>
+      </div>
+      <div class="panel-body create-body">
+        <div class="create-form">
+          <label class="field"><span>방 이름</span><input id="cr-name" maxlength="24" placeholder="TIDE 07 작전" /></label>
+          <div class="row-2">
+            <label class="field"><span>최대 인원</span><select id="cr-max"></select></label>
+            <label class="field"><span>경기 시간</span><select id="cr-time"></select></label>
+          </div>
+          <div class="row-2">
+            <label class="field"><span>목표 점수</span><select id="cr-score"></select></label>
+            <label class="field"><span>비밀번호</span><input id="cr-pass" maxlength="12" placeholder="비공개 시 입력" /></label>
+          </div>
+          <div class="row-2">
+            <label class="field"><span>공개 설정</span><select id="cr-public"><option value="1">공개 방</option><option value="0">비공개 방</option></select></label>
+            <label class="field"><span>AI 봇</span><select id="cr-bots"><option value="0">사용 안 함</option><option value="1" selected>빈 자리 채우기</option><option value="2">봇으로만 (친구 없이)</option></select></label>
+          </div>
+          <div class="row-2">
+            <label class="field"><span>봇 난이도</span><select id="cr-diff"><option value="easy">쉬움</option><option value="normal" selected>보통</option><option value="hard">어려움</option></select></label>
+            <label class="field"><span>닉네임</span><input id="cr-nick" maxlength="14" placeholder="내 이름" /></label>
+          </div>
+          <div class="create-actions">
+            <button class="btn btn-primary btn-xl" id="cr-go">방 만들기</button>
+            <button class="btn btn-xl btn-ghost" id="cr-offline">AI 봇으로 바로 시작</button>
+          </div>
+        </div>
+        <div class="create-pick">
+          <div class="pick-block">
+            <div class="pick-head"><b>맵</b><span id="cr-map-name">TIDE 07</span></div>
+            <div class="map-grid" id="cr-map-grid"></div>
+          </div>
+          <div class="pick-block">
+            <div class="pick-head"><b>모드</b><span id="cr-mode-name">팀 데스매치</span></div>
+            <div class="mode-grid" id="cr-mode-grid"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-join" class="screen menu-screen">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>방 참가하기</h2>
+        <p>공개 방 목록에서 고르거나 코드로 들어갑니다.</p>
+        <button class="btn btn-back" data-back="lobby">← 로비</button>
+      </div>
+      <div class="panel-body">
+        <div class="join-row">
+          <input id="join-code" class="code-input" maxlength="6" placeholder="ABC123" />
+          <button class="btn btn-primary" id="join-go">참가</button>
+          <button class="btn" id="join-refresh">새로고침</button>
+        </div>
+        <div class="room-list" id="room-list"></div>
+        <div class="info-strip" id="join-note">서버 미연결: 공개 방 목록은 서버 연결 후 표시됩니다.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-practice" class="screen menu-screen">
+    <div class="panel panel-wide">
+      <div class="panel-head">
+        <h2>연습 모드</h2>
+        <p>AI 봇과 움직이는 표적으로 조작을 익힙니다. 점수는 기록되지 않습니다.</p>
+        <button class="btn btn-back" data-back="lobby">← 로비</button>
+      </div>
+      <div class="panel-body">
+        <div class="practice-grid">
+          <button class="practice-card" data-practice="range">
+            <span class="pc-icon">◎</span><b>사격 훈련장</b><i>움직이는 표적 · 무제한 탄약</i>
+          </button>
+          <button class="practice-card" data-practice="bots">
+            <span class="pc-icon">◈</span><b>봇 대전</b><i>쉬움 난이도 AI 4명</i>
+          </button>
+          <button class="practice-card" data-practice="move">
+            <span class="pc-icon">⇗</span><b>맵 투어</b><i>맵 구조 · 점프 · 이동 연습</i>
+          </button>
+        </div>
+        <div class="pick-block">
+          <div class="pick-head"><b>연습 맵</b><span id="pr-map-name">TIDE 07</span></div>
+          <div class="map-grid" id="pr-map-grid"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-customize" class="screen menu-screen">
+    <div class="panel panel-full">
+      <div class="panel-head">
+        <h2>캐릭터 꾸미기</h2>
+        <p>파츠는 모델에 실제로 붙습니다. 회전·확대해서 확인하세요.</p>
+        <button class="btn btn-back" data-back="lobby">← 로비</button>
+      </div>
+      <div class="customize-body">
+        <div class="cz-stage">
+          <canvas id="cz-canvas"></canvas>
+          <div class="cz-stage-tools">
+            <button class="tool-btn" id="cz-zoom-in">＋</button>
+            <button class="tool-btn" id="cz-zoom-out">－</button>
+            <button class="tool-btn" id="cz-rotate-l">↺</button>
+            <button class="tool-btn" id="cz-rotate-r">↻</button>
+            <button class="tool-btn" id="cz-reset">⟲</button>
+          </div>
+          <div class="cz-name" id="cz-name">FROST</div>
+        </div>
+        <div class="cz-panel">
+          <div class="char-row" id="cz-chars"></div>
+          <div class="cz-tabs" id="cz-tabs">
+            <button class="cz-tab is-on" data-cat="hair">헤어</button>
+            <button class="cz-tab" data-cat="hat">모자</button>
+            <button class="cz-tab" data-cat="glasses">안경</button>
+            <button class="cz-tab" data-cat="top">상의</button>
+            <button class="cz-tab" data-cat="bottom">하의</button>
+            <button class="cz-tab" data-cat="acc">액세서리</button>
+          </div>
+          <div class="cz-items" id="cz-items"></div>
+          <div class="cz-colors">
+            <div class="cz-color-head"><b>색상</b><span id="cz-color-name">코랄</span></div>
+            <div class="swatches" id="cz-swatches"></div>
+            <div class="accent-row">
+              <span>액센트 발광</span>
+              <div class="swatches swatches-sm" id="cz-accent"></div>
+            </div>
+          </div>
+          <div class="cz-actions">
+            <button class="btn btn-primary" id="cz-save">적용하고 로비로</button>
+            <button class="btn btn-ghost" id="cz-random">랜덤</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-armory" class="screen menu-screen">
+    <div class="panel panel-full">
+      <div class="panel-head">
+        <h2>무기 보관함</h2>
+        <p>15종 기본 · 01 SPARK / 02 PRISM / 03 CROWN 진화 스킨 총 60종을 3D로 확인합니다.</p>
+        <button class="btn btn-back" data-back="lobby">← 로비</button>
+      </div>
+      <div class="armory-body">
+        <div class="ar-stage">
+          <canvas id="ar-canvas"></canvas>
+          <div class="ar-label"><b id="ar-name">GLACIER</b><span id="ar-type">소총 · 02 PRISM</span></div>
+          <div class="ar-actions">
+            <button class="btn btn-sm" id="ar-spin">자동 회전</button>
+            <button class="btn btn-sm btn-primary" id="ar-equip">장착</button>
+          </div>
+        </div>
+        <div class="ar-panel">
+          <div class="ar-filters" id="ar-filters">
+            <button class="chip is-on" data-class="all">전체</button>
+            <button class="chip" data-class="pistol">권총</button>
+            <button class="chip" data-class="rifle">소총</button>
+            <button class="chip" data-class="smg">기관단총</button>
+            <button class="chip" data-class="shotgun">샷건</button>
+            <button class="chip" data-class="sniper">저격총</button>
+            <button class="chip" data-class="melee">근접</button>
+            <button class="chip" data-class="gadget">가젯</button>
+          </div>
+          <div class="ar-grid" id="ar-grid"></div>
+          <div class="ar-stats" id="ar-stats"></div>
+          <div class="ar-loadout">
+            <b>장착 슬롯</b>
+            <div class="slots" id="ar-slots"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-shop" class="screen menu-screen">
+    <div class="panel panel-wide">
+      <div class="panel-head">
+        <h2>스킨 상점</h2>
+        <p>경기로 모은 코인으로 무기 스킨과 파츠를 해금합니다.</p>
+        <div class="head-right"><span class="coin-chip"><span class="coin-icon">◆</span><b id="shop-coin">0</b></span><button class="btn btn-back" data-back="lobby">← 로비</button></div>
+      </div>
+      <div class="panel-body">
+        <div class="shop-tabs" id="shop-tabs">
+          <button class="cz-tab is-on" data-shop="weapon">무기 스킨</button>
+          <button class="cz-tab" data-shop="cosmetic">꾸미기 파츠</button>
+          <button class="cz-tab" data-shop="bundle">패키지</button>
+        </div>
+        <div class="shop-grid" id="shop-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-stats" class="screen menu-screen">
+    <div class="panel panel-wide">
+      <div class="panel-head">
+        <h2>전적 · 랭킹</h2>
+        <p>누적 기록과 로컬 랭킹입니다. 서버 연결 시 전적이 동기화됩니다.</p>
+        <button class="btn btn-back" data-back="lobby">← 로비</button>
+      </div>
+      <div class="panel-body">
+        <div class="stat-cards" id="stat-cards"></div>
+        <div class="stats-cols">
+          <div class="stats-box">
+            <div class="stats-box-head"><b>랭킹</b><span class="tag">TOP 8</span></div>
+            <div class="rank-list" id="rank-list"></div>
+          </div>
+          <div class="stats-box">
+            <div class="stats-box-head"><b>업적</b><span id="ach-count">0/0</span></div>
+            <div class="ach-list" id="ach-list"></div>
+          </div>
+        </div>
+        <div class="stats-box">
+          <div class="stats-box-head"><b>무기별 킬</b></div>
+          <div class="weapon-kills" id="weapon-kills"></div>
+        </div>
+        <div class="stats-box" style="margin-top:12px">
+          <div class="stats-box-head"><b>일일 미션</b><span id="mission-count"></span></div>
+          <div class="daily-list" id="stats-missions"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="screen-settings" class="screen menu-screen">
+    <div class="panel panel-wide">
+      <div class="panel-head">
+        <h2>설정</h2>
+        <p>그래픽·조작·음량은 기기에 저장됩니다.</p>
+        <button class="btn btn-back" data-back="lobby">← 로비</button>
+      </div>
+      <div class="panel-body settings-body">
+        <div class="set-col">
+          <div class="set-group">
+            <h3>그래픽</h3>
+            <label class="set-row"><span>품질</span><select id="set-quality"><option value="low">저</option><option value="mid">중</option><option value="high">고</option></select></label>
+            <label class="set-row"><span>해상도</span><select id="set-resolution"><option value="0.7">70%</option><option value="0.85">85%</option><option value="1">100%</option><option value="1.25">125%</option></select></label>
+            <label class="set-row"><span>그림자</span><select id="set-shadow"><option value="0">끔</option><option value="1">보통</option><option value="2">높음</option></select></label>
+            <label class="set-row"><span>시야각 (FOV)</span><input type="range" id="set-fov" min="65" max="100" step="1" /></label>
+            <label class="set-row"><span>화면 흔들림</span><select id="set-shake"><option value="0">없음</option><option value="1">약하게</option><option value="2">보통</option></select></label>
+          </div>
+          <div class="set-group">
+            <h3>음량</h3>
+            <label class="set-row"><span>전체</span><input type="range" id="set-vol-master" min="0" max="100" /></label>
+            <label class="set-row"><span>배경음 (BGM)</span><input type="range" id="set-vol-bgm" min="0" max="100" /></label>
+            <label class="set-row"><span>효과음 (SFX)</span><input type="range" id="set-vol-sfx" min="0" max="100" /></label>
+          </div>
+          <div class="set-group">
+            <h3>계정</h3>
+            <label class="set-row"><span>닉네임</span><input id="set-nick" maxlength="14" /></label>
+            <div class="set-row"><span>진행 초기화</span><button class="btn btn-sm btn-danger" id="set-reset">기록 삭제</button></div>
+          </div>
+        </div>
+        <div class="set-col">
+          <div class="set-group">
+            <h3>PC 조작</h3>
+            <div class="keymap">
+              <span><b>WASD</b> 이동</span><span><b>좌클릭</b> 발사</span><span><b>우클릭</b> 정밀 조준</span>
+              <span><b>Space</b> 점프</span><span><b>Shift</b> 달리기</span><span><b>Ctrl</b> 앉기</span>
+              <span><b>R</b> 재장전</span><span><b>1/2/3</b> 무기</span><span><b>Tab</b> 점수판</span>
+              <span><b>Esc</b> 일시정지</span><span><b>마우스</b> 360° 조준</span>
+            </div>
+            <label class="set-row"><span>마우스 감도</span><input type="range" id="set-sens" min="1" max="100" /></label>
+            <label class="set-row"><span>조준 감도 배율</span><input type="range" id="set-ads" min="20" max="100" /></label>
+          </div>
+          <div class="set-group">
+            <h3>모바일 조작</h3>
+            <label class="set-row"><span>터치 감도</span><input type="range" id="set-tsens" min="1" max="100" /></label>
+            <label class="set-row"><span>버튼 크기</span><input type="range" id="set-bsize" min="70" max="140" /></label>
+            <label class="set-row"><span>버튼 투명도</span><input type="range" id="set-balpha" min="30" max="100" /></label>
+            <label class="set-row"><span>버튼 배치</span><select id="set-blayout"><option value="right">오른손 (발사 오른쪽)</option><option value="left">왼손 (발사 왼쪽)</option></select></label>
+            <label class="set-row"><span>발사 버튼</span><select id="set-firebtn"><option value="right">오른쪽</option><option value="left">왼쪽</option><option value="both">양쪽</option></select></label>
+            <label class="set-row"><span>자이로 조준</span><select id="set-gyro"><option value="0">끔</option><option value="1">켬</option></select></label>
+            <label class="set-row"><span>조준 보조</span><select id="set-aimassist"><option value="0">끔</option><option value="1">약하게</option><option value="2">보통</option></select></label>
+            <label class="set-row"><span>진동</span><select id="set-haptic"><option value="1">켬</option><option value="0">끔</option></select></label>
+            <div class="set-row"><span>버튼 위치</span><button class="btn btn-sm" id="set-bpos">초기화</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-foot"><span id="set-note">설정은 자동 저장됩니다.</span></div>
+    </div>
+  </section>
+
+  <section id="screen-room" class="screen menu-screen">
+    <div class="panel panel-wide">
+      <div class="panel-head">
+        <h2>대기실</h2>
+        <p id="room-sub">친구를 기다리는 중입니다.</p>
+        <button class="btn btn-back" id="room-leave">← 나가기</button>
+      </div>
+      <div class="panel-body room-body">
+        <div class="room-left">
+          <div class="room-code-box">
+            <div class="rcb-label">초대 코드</div>
+            <div class="rcb-code" id="room-code">------</div>
+            <div class="rcb-actions">
+              <button class="btn btn-sm" id="room-copy-code">코드 복사</button>
+              <button class="btn btn-sm" id="room-copy-link">링크 복사</button>
+            </div>
+            <div class="field-note" id="room-mode-note"></div>
+          </div>
+          <div class="room-settings" id="room-settings"></div>
+        </div>
+        <div class="room-right">
+          <div class="room-players-head"><b>참가자</b><span id="room-count">1/10</span></div>
+          <div class="room-players" id="room-players"></div>
+          <div class="room-actions">
+            <button class="btn btn-primary btn-xl" id="room-start">게임 시작</button>
+            <button class="btn btn-xl" id="room-fill">AI 봇 채우기</button>
+            <button class="btn btn-xl btn-ghost" id="room-ready">준비 완료</button>
+          </div>
+          <div class="field-note" id="room-honest">현재 오프라인/로컬 모드입니다. 서버 연결 시 실제 친구가 참가할 수 있습니다.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME ============ -->
+  <section id="screen-game" class="screen">
+    <canvas id="game-canvas"></canvas>
+    <div id="hud" class="hud">
+      <div class="hud-topleft">
+        <canvas id="minimap" class="minimap" width="200" height="200"></canvas>
+        <div class="mm-label" id="mm-label">TIDE 07</div>
+      </div>
+      <div class="hud-topmid">
+        <div class="score-box">
+          <div class="team-coral"><span class="t-dot"></span><b id="score-coral">0</b></div>
+          <div class="match-timer" id="match-timer">05:00</div>
+          <div class="team-blue"><b id="score-blue">0</b><span class="t-dot"></span></div>
+        </div>
+        <div class="match-mode" id="match-mode">팀 데스매치 · TIDE 07</div>
+      </div>
+      <div class="killfeed" id="killfeed"></div>
+      <div class="crosshair" id="crosshair">
+        <span class="ch-t ch-t"></span><span class="ch-b"></span><span class="ch-l"></span><span class="ch-r"></span>
+        <span class="ch-dot"></span>
+        <span class="hitmarker" id="hitmarker">✕</span>
+      </div>
+      <div class="dmg-dirs" id="dmg-dirs"></div>
+      <div class="hud-bottomleft">
+        <div class="hp-wrap">
+          <div class="hp-num"><b id="hp-val">100</b><span>/100</span></div>
+          <div class="hp-bar"><div class="hp-fill" id="hp-fill"></div></div>
+          <div class="hp-side"><span id="armor-val">0</span><i>방어구</i></div>
+        </div>
+        <div class="xp-strip"><div id="hud-xp"></div></div>
+      </div>
+      <div class="hud-bottommid">
+        <div class="weapon-chip"><span class="wc-slot" id="wc-slot">1</span><b id="wc-name">GLACIER</b><i id="wc-type">소총</i></div>
+        <div class="reload-bar"><div id="reload-fill"></div><span id="reload-text">재장전</span></div>
+        <div class="weapon-slots" id="weapon-slots"></div>
+      </div>
+      <div class="hud-bottomright">
+        <div class="ammo"><b id="ammo-mag">30</b><span>/</span><i id="ammo-res">120</i></div>
+        <div class="ammo-hint" id="ammo-hint">R 재장전</div>
+      </div>
+      <div class="respawn" id="respawn">
+        <div class="rs-title">전투 불능</div>
+        <div class="rs-time" id="respawn-time">3</div>
+        <div class="rs-sub">다시 배치됩니다…</div>
+      </div>
+      <div class="round-banner" id="round-banner"></div>
+      <div class="streak" id="streak"></div>
+    </div>
+
+    <!-- mobile touch layer -->
+    <div id="touch-layer" class="touch-layer">
+      <div class="t-joy" id="t-joy"><div class="t-joy-knob" id="t-joy-knob"></div></div>
+      <button class="t-btn t-run" id="t-run">달리기</button>
+      <button class="t-btn t-fire" id="t-fire">발사</button>
+      <button class="t-btn t-ads" id="t-ads">조준</button>
+      <button class="t-btn t-reload" id="t-reload">재장전</button>
+      <button class="t-btn t-jump" id="t-jump">점프</button>
+      <button class="t-btn t-crouch" id="t-crouch">앉기</button>
+      <button class="t-btn t-swap" id="t-swap">무기</button>
+      <button class="t-btn t-score" id="t-score">점수</button>
+    </div>
+
+    <div class="scoreboard" id="scoreboard">
+      <div class="sb-head"><b id="sb-title">점수판</b><span id="sb-close">닫기 (Tab)</span></div>
+      <div class="sb-body" id="sb-body"></div>
+    </div>
+
+    <div class="overlay pause" id="overlay-pause">
+      <div class="ov-panel">
+        <h2>일시정지</h2>
+        <div class="pause-stats" id="pause-stats"></div>
+        <div class="ov-buttons">
+          <button class="btn btn-primary btn-lg" id="pause-resume">계속하기</button>
+          <button class="btn btn-lg" id="pause-settings">설정</button>
+          <button class="btn btn-lg btn-ghost" id="pause-quit">로비로 나가기</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay results" id="overlay-results">
+      <div class="ov-panel ov-results">
+        <div class="res-verdict" id="res-verdict">VICTORY</div>
+        <div class="res-mode" id="res-mode">팀 데스매치 · TIDE 07</div>
+        <div class="res-scoreline" id="res-scoreline"></div>
+        <div class="res-grid" id="res-grid"></div>
+        <div class="res-rewards" id="res-rewards"></div>
+        <div class="ov-buttons">
+          <button class="btn btn-primary btn-lg" id="res-again">다시 하기</button>
+          <button class="btn btn-lg" id="res-lobby">로비로</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GLOBAL OVERLAYS ============ -->
+  <div class="rotate-gate" id="rotate-gate">
+    <div class="rg-phone"><div class="rg-screen"></div></div>
+    <div class="rg-arrow">↻</div>
+    <div class="rg-title">휴대폰을 가로로 돌려주세요</div>
+    <div class="rg-sub">BLOCK : FIRE는 가로 화면에 최적화되어 있습니다.</div>
+    <button class="btn btn-primary" id="rg-full">전체 화면으로</button>
+  </div>
+
+  <div class="toast-wrap" id="toast-wrap"></div>
+
+  <div class="modal" id="modal">
+    <div class="modal-panel">
+      <h3 id="modal-title">알림</h3>
+      <p id="modal-text"></p>
+      <div class="modal-buttons" id="modal-buttons"></div>
+    </div>
+  </div>
+
+  <div class="screen-flash" id="screen-flash"></div>
+</div>
+
+<script src="./config.js"></script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
