@@ -64,6 +64,7 @@ class App {
     this.bindStats();
     this.bindRoom();
     this.bindNet();
+    this.autoConnectServer();
     this.wireInviteLink();
 
     this.audio.setVolumes({
@@ -413,6 +414,15 @@ class App {
     return '';
   }
   configuredServer(){ return CONFIG_SERVER; }
+
+  /* connect on boot when a server address is configured (config.js or the player's saved address) */
+  autoConnectServer(){
+    if(this.autoConnectTried) return;
+    const url = ((this.store.profile.serverUrl || '').trim()) || CONFIG_SERVER;
+    if(!url) return;
+    this.autoConnectTried = true;
+    this.net.connect(url);
+  }
 
   refreshFriends(){
     const st = $id('srv-state');
@@ -1251,7 +1261,7 @@ class App {
     this.net.on('room', room => {
       this.setRoomCfg({ name:room.name, map:room.map, mode:room.mode, maxPlayers:room.maxPlayers,
         scoreLimit:room.scoreLimit, timeLimit:room.timeLimit, public:room.public, bots:0, difficulty:'normal' });
-      if(this.ui.current !== 'room') this.ui.show('room', { push:true });
+      if(this.ui.current !== 'room' && !(room && room.state === 'playing' && this.match)) this.ui.show('room', { push:true });
       this.renderRoom(room);
       this.audio.sfx('click');
     });
