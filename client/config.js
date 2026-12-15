@@ -8,7 +8,7 @@ window.BF_CONFIG = {
      예) 'wss://block-fire-server.onrender.com'
          'wss://block-fire.example.workers.dev'
      http(s):// 로 적어도 자동으로 ws(s):// 로 변환됩니다. */
-  MULTIPLAYER_SERVER_URL: '',
+  MULTIPLAYER_SERVER_URL: 'wss://block-fire-online.onrender.com',
 
   /* 게임 이름/버전 표기 */
   GAME_NAME: 'BLOCK : FIRE',
